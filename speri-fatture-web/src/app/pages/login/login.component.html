@@ -1,0 +1,21 @@
+<h2>Login</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()" style="max-width: 360px;">
+  <div>
+    <label>Username</label>
+    <input formControlName="username" />
+  </div>
+
+  <div style="margin-top: 8px;">
+    <label>Password</label>
+    <input type="password" formControlName="password" />
+  </div>
+
+  <div *ngIf="error" style="margin-top: 8px; color: darkred;">
+    {{ error }}
+  </div>
+
+  <button style="margin-top: 12px;" [disabled]="loading || form.invalid">
+    {{ loading ? 'Accesso...' : 'Entra' }}
+  </button>
+</form>

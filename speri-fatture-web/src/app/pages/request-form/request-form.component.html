@@ -1,0 +1,136 @@
+<form class="sheet" [formGroup]="form">
+  <div class="sheet-header">
+    <div class="sheet-title">RICHIESTA EMISSIONE FATTURA</div>
+    <div class="sheet-mail">sperifatt@studiosperi.it</div>
+  </div>
+
+  <div class="banner ok" *ngIf="message">{{ message }}</div>
+  <div class="banner err" *ngIf="error">{{ error }}</div>
+
+  <div class="grid-2">
+    <div class="block">
+      <div class="block-title">TESTATA</div>
+      <div class="block-body">
+        <div class="rows">
+          <div class="row">
+            <label>rif. Commessa</label>
+            <input formControlName="rifCommessa" />
+          </div>
+          <div class="row">
+            <label>Titolo</label>
+            <input formControlName="titolo" />
+          </div>
+          <div class="row">
+            <label>RC/PM Richiedente</label>
+            <input formControlName="rcPmRichiedente" />
+          </div>
+          <div class="row">
+            <label>Data</label>
+            <input type="date" formControlName="data" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">PARAMETRI</div>
+      <div class="block-body">
+        <div class="rows">
+          <div class="row">
+            <label>nr. Progressivo</label>
+            <input [value]="model?.progressivo ?? ''" disabled />
+          </div>
+          <div class="row">
+            <label>Stato</label>
+            <input [value]="model?.status ?? 'BOZZA'" disabled />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="block">
+      <div class="block-title">ANAGRAFICA CLIENTE</div>
+      <div class="block-body">
+        <div class="rows">
+          <div class="row">
+            <label>Ragione Sociale *</label>
+            <input formControlName="clienteRagioneSociale" />
+          </div>
+          <div class="small-row">
+            <label>P.IVA</label>
+            <input formControlName="clientePiva" />
+            <label>Codice Fiscale</label>
+            <input formControlName="clienteCf" />
+          </div>
+          <div class="row">
+            <label>PEC</label>
+            <input formControlName="clientePec" />
+          </div>
+          <div class="row">
+            <label>Codice Univoco SDI</label>
+            <input formControlName="clienteCodiceUnivocoSdi" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">ANAGRAFICA LUOGO DI CONSEGNA</div>
+      <div class="block-body">
+        <div class="note">
+          (la abilitiamo dopo, quando aggiungiamo i campi)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-2">
+    <div class="block">
+      <div class="block-title">CORPO - PRESTAZIONI SERVIZI</div>
+      <div class="block-body">
+        <div class="rows">
+          <div class="row" style="grid-template-columns: 1fr;">
+            <label>Descrizione *</label>
+            <textarea rows="7" formControlName="descrizione"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">IMPORTI</div>
+      <div class="block-body">
+        <div class="rows">
+          <div class="row">
+            <label>Imponibile *</label>
+            <input type="number" formControlName="imponibile" />
+          </div>
+          <div class="row">
+            <label>IVA 22%</label>
+            <input disabled />
+          </div>
+          <div class="row">
+            <label>TOTALE</label>
+            <input disabled />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" style="margin-top:12px;">
+    <div class="block-title">ALLEGATI</div>
+    <div class="block-body">
+      <div style="display:flex; gap: 10px; align-items:center; flex-wrap: wrap;">
+        <input type="file" (change)="onFileChange($event)" />
+        <button type="button" class="primary" (click)="uploadOda()" [disabled]="loading || !selectedFile">Carica ODA</button>
+        <button type="button" (click)="pdf()" [disabled]="loading || !id">PDF</button>
+        <button type="button" class="primary" (click)="save()" [disabled]="loading || form.invalid">Salva bozza</button>
+        <button type="button" (click)="submit()" [disabled]="loading || !id">Invia</button>
+      </div>
+      <div class="note">Ammessi: pdf, doc, docx, xls, xlsx (max 20MB)</div>
+    </div>
+  </div>
+</form>

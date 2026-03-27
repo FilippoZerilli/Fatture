@@ -1,0 +1,138 @@
+:host {
+  display: block;
+  padding: 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f6f7f9;
+}
+
+.sheet {
+  background: #fff;
+  border: 1px solid #b9bec7;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  padding: 12px;
+}
+
+.sheet-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #000;
+}
+
+.sheet-title {
+  background: #1f4e79;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  padding: 10px;
+  letter-spacing: .5px;
+}
+
+.sheet-mail {
+  padding: 10px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.block {
+  border: 1px solid #000;
+  background: #fff;
+}
+
+.block-title {
+  background: #d9e1f2;
+  border-bottom: 1px solid #000;
+  font-weight: 700;
+  text-align: center;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.block-body {
+  padding: 8px;
+}
+
+.rows {
+  display: grid;
+  gap: 6px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.row label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+input, textarea, select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #000;
+  padding: 6px 8px;
+  font-size: 12px;
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.small-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 180px 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+button {
+  border: 1px solid #000;
+  background: #fff;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+button.primary {
+  background: #1f4e79;
+  color: #fff;
+}
+
+.banner {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.banner.ok { color: #0a6b2b; }
+.banner.err { color: #a10f0f; }
+
+.footer-2 {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.note {
+  font-size: 11px;
+  color: #444;
+  margin-top: 6px;
+}
